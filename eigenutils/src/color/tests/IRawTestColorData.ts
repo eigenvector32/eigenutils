@@ -27,6 +27,8 @@ export interface IRawTestColorDataItem {
   cctd65?: string;
   dominantwavelengthd50?: string;
   dominantwavelengthd65?: string;
+  cctToxyzd50?: string;
+  cctToxyzd65?: string;
 }
 
 export function parseArray(input?: string | null, expectedLength: number = 3): number[] {

@@ -4,7 +4,7 @@
 import * as rawColorDataNamed from "./colorData_named.json";
 import { parseArray, IRawTestColorData, IRawTestColorDataItem } from "./IRawTestColorData";
 import { XYZ } from "../IXYZ";
-import { xyzToTemperature } from "../converters/XYZTemperature";
+import { xyzToTemperature, temperatureToXYZ } from "../converters/XYZTemperature";
 
 const colorData: IRawTestColorData = rawColorDataNamed;
 
@@ -24,6 +24,19 @@ describe("Tests for XYZTemperature", () => {
       const knownTemperature = Number(rawColor.cctd65);
 
       expect(temperature).toBeCloseTo(knownTemperature, signifigantDigits);
+    });
+  });
+
+  test("temperatureToXYZ", () => {
+    colorData.data.forEach((rawColor: IRawTestColorDataItem) => {
+      const temperature: number = Number(rawColor.cctd65);
+      const xyz: XYZ = temperatureToXYZ(temperature);
+
+      const knownXYZ: number[] = parseArray(rawColor.cctToxyzd65);
+      
+      expect(xyz.x).toBeCloseTo(knownXYZ[0], signifigantDigits);
+      expect(xyz.y).toBeCloseTo(knownXYZ[1], signifigantDigits);
+      expect(xyz.z).toBeCloseTo(knownXYZ[2], signifigantDigits);
     });
   });
 });

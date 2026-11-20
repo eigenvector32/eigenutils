@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Matthew Owen
 // Distributed under MIT license
 
-import { IXYZ } from "../IXYZ";
+import { IXYZ, XYZ } from "../IXYZ";
 import { linearInterpolate } from "../../math/linearInterpolate";
 
 // http://www.brucelindbloom.com/index.html?Eqn_XYZ_to_T.html
@@ -117,4 +117,137 @@ export function xyzToTemperature(input: IXYZ): number {
   dm = dm / Math.sqrt(1.0 + uvtTable[matchingIndex - 1].t * uvtTable[matchingIndex - 1].t);
   const p: number = dm / (dm - di);
   return 1.0 / linearInterpolate(p, reciprocalTemperature[matchingIndex - 1], reciprocalTemperature[matchingIndex]);
+}
+
+// 360nm to 830nm in 5nm increments
+const CIE1931StandardObserver: XYZ[] = [
+  new XYZ(0.0001299, 0.000003917, 0.0006061),
+  new XYZ(0.0002321, 0.000006965, 0.001086),
+  new XYZ(0.0004149, 0.00001239, 0.001946),
+  new XYZ(0.0007416, 0.00002202, 0.003486),
+  new XYZ(0.001368, 0.000039, 0.006450001),
+  new XYZ(0.002236, 0.000064, 0.01054999),
+
+  new XYZ(0.004243, 0.00012, 0.02005001),
+  new XYZ(0.00765, 0.000217, 0.03621),
+  new XYZ(0.01431, 0.000396, 0.06785001),
+  new XYZ(0.02319, 0.00064, 0.1102),
+  new XYZ(0.04351, 0.00121, 0.2074),
+  new XYZ(0.07763, 0.00218, 0.3713),
+  new XYZ(0.13438, 0.004, 0.6456),
+  new XYZ(0.21477, 0.0073, 1.0390501),
+  new XYZ(0.2839, 0.0116, 1.3856),
+  new XYZ(0.3285, 0.01684, 1.62296),
+
+  new XYZ(0.34828, 0.023, 1.74706),
+  new XYZ(0.34806, 0.0298, 1.7826),
+  new XYZ(0.3362, 0.038, 1.77211),
+  new XYZ(0.3187, 0.048, 1.7441),
+  new XYZ(0.2908, 0.06, 1.6692),
+  new XYZ(0.2511, 0.0739, 1.5281),
+  new XYZ(0.19536, 0.09098, 1.28764),
+  new XYZ(0.1421, 0.1126, 1.0419),
+  new XYZ(0.09564, 0.13902, 0.8129501),
+  new XYZ(0.05795001, 0.1693, 0.6162),
+
+  new XYZ(0.03201, 0.20802, 0.46518),
+  new XYZ(0.0147, 0.2586, 0.3533),
+  new XYZ(0.0049, 0.323, 0.272),
+  new XYZ(0.0024, 0.4073, 0.2123),
+  new XYZ(0.0093, 0.503, 0.1582),
+  new XYZ(0.0291, 0.6082, 0.1117),
+  new XYZ(0.06327, 0.71, 0.07824999),
+  new XYZ(0.1096, 0.7932, 0.05725001),
+  new XYZ(0.1655, 0.862, 0.04216),
+  new XYZ(0.2257499, 0.9148501, 0.02984),
+
+  new XYZ(0.2904, 0.954, 0.0203),
+  new XYZ(0.3597, 0.9803, 0.0134),
+  new XYZ(0.4334499, 0.9949501, 0.008749999),
+  new XYZ(0.5120501, 1.0, 0.005749999),
+  new XYZ(0.5945, 0.995, 0.0039),
+  new XYZ(0.6784, 0.9786, 0.002749999),
+  new XYZ(0.7621, 0.952, 0.0021),
+  new XYZ(0.8425, 0.9154, 0.0018),
+  new XYZ(0.9163, 0.87, 0.001650001),
+  new XYZ(0.9786, 0.8163, 0.0014),
+
+  new XYZ(1.0263, 0.757, 0.0011),
+  new XYZ(1.0567, 0.6949, 0.001),
+  new XYZ(1.0622, 0.631, 0.0008),
+  new XYZ(1.0456, 0.5668, 0.0006),
+  new XYZ(1.0026, 0.503, 0.00034),
+  new XYZ(0.9384, 0.4412, 0.00024),
+  new XYZ(0.8544499, 0.381, 0.00019),
+  new XYZ(0.7514, 0.321, 0.0001),
+  new XYZ(0.6424, 0.265, 0.00004999999),
+  new XYZ(0.5419, 0.217, 0.00003),
+
+  new XYZ(0.4479, 0.175, 0.00002),
+  new XYZ(0.3608, 0.1382, 0.00001),
+  new XYZ(0.2835, 0.107, 0.0),
+  new XYZ(0.2187, 0.0816, 0.0),
+  new XYZ(0.1649, 0.061, 0.0),
+  new XYZ(0.1212, 0.04458, 0.0),
+  new XYZ(0.0874, 0.032, 0.0),
+  new XYZ(0.0636, 0.0232, 0.0),
+  new XYZ(0.04677, 0.017, 0.0),
+  new XYZ(0.0329, 0.01192, 0.0),
+
+  new XYZ(0.0227, 0.00821, 0.0),
+  new XYZ(0.01584, 0.005723, 0.0),
+  new XYZ(0.01135916, 0.004102, 0.0),
+  new XYZ(0.008110916, 0.002929, 0.0),
+  new XYZ(0.005790346, 0.002091, 0.0),
+  new XYZ(0.004109457, 0.001484, 0.0),
+  new XYZ(0.002899327, 0.001047, 0.0),
+  new XYZ(0.00204919, 0.00074, 0.0),
+  new XYZ(0.001439971, 0.00052, 0.0),
+  new XYZ(0.0009999493, 0.0003611, 0.0),
+
+  new XYZ(0.0006900786, 0.0002492, 0.0),
+  new XYZ(0.0004760213, 0.0001719, 0.0),
+  new XYZ(0.0003323011, 0.00012, 0.0),
+  new XYZ(0.0002348261, 0.0000848, 0.0),
+  new XYZ(0.0001661505, 0.00006, 0.0),
+  new XYZ(0.000117413, 0.0000424, 0.0),
+  new XYZ(0.00008307527, 0.00003, 0.0),
+  new XYZ(0.00005870652, 0.0000212, 0.0),
+  new XYZ(0.00004150994, 0.00001499, 0.0),
+  new XYZ(0.00002935326, 0.0000106, 0.0),
+
+  new XYZ(0.00002067383, 0.0000074657, 0.0),
+  new XYZ(0.00001455977, 0.0000052578, 0.0),
+  new XYZ(0.00001025398, 0.0000037029, 0.0),
+  new XYZ(0.000007221456, 0.0000026078, 0.0),
+  new XYZ(0.000005085868, 0.0000018366, 0.0),
+  new XYZ(0.000003581652, 0.0000012934, 0.0),
+  new XYZ(0.000002522525, 0.00000091093, 0.0),
+  new XYZ(0.000001776509, 0.00000064153, 0.0),
+  new XYZ(0.000001251141, 0.00000045181, 0.0)
+];
+
+export function temperatureToXYZ(input: number): XYZ {
+  const c1: number = 2 * Math.PI * 6.626176 * 2.99792458 * 2.99792458;
+  const c2: number = (6.626176 * 2.99792458) / 1.380662;
+  let x: number = 0;
+  let y: number = 0;
+  let z: number = 0;
+  let i: number = 0;
+  for (let nm: number = 360; nm <= 830; nm += 5) {
+    const dWavelengthM: number = nm * 1.0e-3;
+    const dWavelengthM5: number = Math.pow(dWavelengthM, 5);
+    const blackbody: number = c1 / (dWavelengthM5 * 1.0e-12 * (Math.exp(c2 / (input * dWavelengthM * 1.0e-3)) - 1.0));
+    x += blackbody * CIE1931StandardObserver[i].x;
+    y += blackbody * CIE1931StandardObserver[i].y;
+    z += blackbody * CIE1931StandardObserver[i].z;
+    i++;
+  }
+  if (Math.abs(y) <= epsilon) {
+    return new XYZ(0, 0, 0);
+  }
+  x /= y;
+  z /= y;
+  y = 1;
+  return new XYZ(x, y, z);
 }
