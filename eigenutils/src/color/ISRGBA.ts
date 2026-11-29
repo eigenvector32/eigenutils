@@ -2,6 +2,8 @@
 // Distributed under MIT license
 
 import { ISRGB } from "./ISRGB";
+import { SRGBANormalized } from "./ISRGBANormalised";
+import { normalizeISRGBA } from "./normalize";
 
 // Valid alpha channel values are in the range [0,255].
 // Values outside that range may exist when converting between spaces larger than RGB.
@@ -48,6 +50,10 @@ export class SRGBA implements ISRGBA {
     return SRGBA.equals(this, rhs);
   }
 
+  public normalize(clampInput: boolean = false): SRGBANormalized {
+    return SRGBA.normalize(this, clampInput);
+  }
+
   public static clone(input: ISRGBA): SRGBA {
     return new SRGBA(input.r, input.g, input.b, input.a);
   }
@@ -58,5 +64,9 @@ export class SRGBA implements ISRGBA {
 
   public static fromISRGB(input: ISRGB, a: number = 255): SRGBA {
     return new SRGBA(input.r, input.g, input.b, a);
+  }
+
+  public static normalize(input: ISRGBA, clampInput: boolean = false): SRGBANormalized {
+    return normalizeISRGBA(input, clampInput);
   }
 }

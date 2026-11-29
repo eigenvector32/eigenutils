@@ -2,6 +2,7 @@
 // Distributed under MIT license
 import { SRGBA } from "./ISRGBA";
 import { ISRGBNormalized } from "./ISRGBNormalized";
+import { denormalizeISRGBANormalized } from "./normalize";
 
 // Valid RGBA colors require channels in the range [0,1].
 // Values outside that range may exist when converting between spaces larger than RGB.
@@ -48,6 +49,10 @@ export class SRGBANormalized implements ISRGBANormalized {
     return SRGBANormalized.equals(this, rhs);
   }
 
+  public denormalize(clampInput: boolean = false): SRGBA {
+    return SRGBANormalized.denormalize(this, clampInput);
+  }
+
   public static clone(input: ISRGBANormalized): SRGBANormalized {
     return new SRGBANormalized(input.r, input.g, input.b, input.a);
   }
@@ -58,5 +63,9 @@ export class SRGBANormalized implements ISRGBANormalized {
 
   public static fromISRGBNormalized(input: ISRGBANormalized, a: number): SRGBA {
     return new SRGBA(input.r, input.g, input.b, a);
+  }
+
+  public static denormalize(input: ISRGBANormalized, clampInput: boolean = false): SRGBA {
+    return denormalizeISRGBANormalized(input, clampInput);
   }
 }

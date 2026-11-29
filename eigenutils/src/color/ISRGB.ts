@@ -1,6 +1,9 @@
 // Copyright (c) 2026 Matthew Owen
 // Distributed under MIT license
 
+import { SRGBNormalized } from "./ISRGBNormalized";
+import { normalizeISRGB } from "./normalize";
+
 // https://en.wikipedia.org/wiki/SRGB
 // Valid RGB colors require channels in the range [0,255].
 // Values outside that range may exist when converting between spaces larger than RGB.
@@ -40,11 +43,19 @@ export class SRGB implements ISRGB {
     return SRGB.equals(this, rhs);
   }
 
+  public normalize(clampInput: boolean = false): SRGBNormalized {
+    return SRGB.normalize(this, clampInput);
+  }
+
   public static clone(input: ISRGB): SRGB {
     return new SRGB(input.r, input.g, input.b);
   }
 
   public static equals(lhs: ISRGB, rhs: ISRGB): boolean {
     return lhs.r === rhs.r && lhs.g === rhs.g && lhs.b === rhs.b;
+  }
+
+  public static normalize(input: ISRGB, clampInput: boolean = false): SRGBNormalized {
+    return normalizeISRGB(input, clampInput);
   }
 }
