@@ -53,9 +53,9 @@ function createWebpackConfig({ env, argv, projectRoot, extendedConfig }) {
         enforce: "pre",
         use: [
           {
-            loader: require.resolve("source-map-loader")
-          }
-        ]
+            loader: require.resolve("source-map-loader"),
+          },
+        ],
       },
       {
         test: /\.css$/,
@@ -66,12 +66,12 @@ function createWebpackConfig({ env, argv, projectRoot, extendedConfig }) {
             options: {
               importLoaders: 1,
               url: true,
-              sourceMap: config.mode == "development" ? true : false
-            }
-          }
-        ]
-      }
-    ]
+              sourceMap: config.mode == "development" ? true : false,
+            },
+          },
+        ],
+      },
+    ],
   };
 
   if (extendedConfig?.entry) {
@@ -84,7 +84,7 @@ function createWebpackConfig({ env, argv, projectRoot, extendedConfig }) {
     } else {
       if (typeof extendedConfig.entry === "string") {
         config.entry = {
-          app: path.join(projectRoot, "obj", extendedConfig.entry)
+          app: path.join(projectRoot, "obj", extendedConfig.entry),
         };
       } else {
         throw new Error(`Unexpected extendedConfig.entry: ${String(extendedConfig.entry)}`);
@@ -92,7 +92,7 @@ function createWebpackConfig({ env, argv, projectRoot, extendedConfig }) {
     }
   } else {
     config.entry = {
-      app: path.join(projectRoot, "obj", "main.js")
+      app: path.join(projectRoot, "obj", "main.js"),
     };
   }
 
@@ -100,24 +100,28 @@ function createWebpackConfig({ env, argv, projectRoot, extendedConfig }) {
     config.resolve = extendedConfig.resolve;
   }
 
+  if (extendedConfig?.optimization) {
+    config.optimization = extendedConfig.optimization;
+  }
+
   config.output = {
     path: path.join(projectRoot, "bin"),
-    filename: extendedConfig?.filename ?? "[name]_[contenthash].js"
+    filename: extendedConfig?.filename ?? "[name]_[contenthash].js",
   };
 
   config.devServer = {
     host: "localhost",
     port: 9000,
     static: {
-      directory: path.join(projectRoot, "bin")
+      directory: path.join(projectRoot, "bin"),
     },
-    webSocketServer: false
+    webSocketServer: false,
   };
 
   config.plugins = [
     new HtmlWebpackPlugin({
-      template: path.resolve(projectRoot, "assets", "index.html")
-    })
+      template: path.resolve(projectRoot, "assets", "index.html"),
+    }),
   ];
 
   if (extendedConfig?.externals) {

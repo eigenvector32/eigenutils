@@ -20,6 +20,7 @@
     "strictNullChecks": true,
     "strictPropertyInitialization": true,
     "useUnknownInCatchVariables": true,
+    "lib": ["esnext", "dom"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "noUncheckedSideEffectImports": true,
@@ -33,7 +34,6 @@
     "target": "es2024",
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
-    "typeRoots": ["../../node_modules/@types", "./types"],
-    "types": ["heft-jest"]
+    "typeRoots": ["../../node_modules/@types", "./types"]
   }
 }
